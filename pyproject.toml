@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speechaudit"
+version = "0.2.0"
+description = "Integrity checker for speech datasets: sampling rate, VAD-trim, duplicates, speaker/transcript leakage."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.21", "scipy>=1.7", "soundfile>=0.12"]
+
+[project.optional-dependencies]
+embeddings = ["torch", "speechbrain"]
+test = ["pytest"]
+web = ["fastapi>=0.115", "uvicorn>=0.30"]
+vad = ["silero-vad==6.3", "onnxruntime>=1.18"]
+
+[project.scripts]
+speechaudit = "speechaudit.cli:main"
+
+[tool.setuptools]
+packages = ["speechaudit"]
+
+[tool.setuptools.package-data]
+speechaudit = ["*.html"]

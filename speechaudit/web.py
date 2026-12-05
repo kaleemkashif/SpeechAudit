@@ -115,7 +115,7 @@ async def local(request: Request, call_next):
 @app.get("/")
 def index():
     resp = HTMLResponse(
-        Path(__file__).with_name("index.html").read_text().replace("__KEY__", KEY)
+        Path(__file__).with_name("index.html").read_text(encoding="utf-8").replace("__KEY__", KEY)
     )
     resp.set_cookie("audit", KEY, httponly=True, samesite="strict")
     return resp

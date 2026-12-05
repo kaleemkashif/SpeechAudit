@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .brief import brief
 import html
 import json
 import os
@@ -98,30 +99,17 @@ body{overflow-wrap:anywhere}td,th{white-space:normal}table{width:100%}
 """
 
 
+_CSS += '.brief{background:white;color:#173348;padding:26px;border:1px solid #d7e3e6;border-radius:14px;margin:14px 0 20px;overflow-wrap:anywhere}\n.brief h1{font-size:28px;margin:8px 0 4px;letter-spacing:-.6px}.brief h2{font-size:17px;margin:18px 0 8px}\n.brief p,.brief small{color:#415b6b;margin:3px 0}.brief small{font-size:12px}.brief>small:first-child{color:#006f61;font-weight:700;letter-spacing:.4px}\n.finding{padding:11px 0 7px;border-top:1px solid #dce7eb;margin-top:9px;break-inside:avoid}.finding strong{color:#15394b}\n.brief table{width:100%;margin:6px 0;border-collapse:collapse}.brief td,.brief th{font-size:13px;text-align:right;padding:8px 5px;color:#173348;border-bottom:1px solid #dce7eb;white-space:normal}.brief th{background:#edf6f5}.brief td:first-child,.brief th:first-child{text-align:left}\n@media screen and (max-width:760px){.brief{padding:15px}.brief h1{font-size:23px}.brief tr:first-child{display:none}.brief td{grid-template-columns:52% 1fr}.brief td:before{text-align:left}.brief td:first-child{font-weight:bold;text-align:right}}\n@media print{@page{margin:14mm}body{background:white!important;margin:0;padding:0}#results>*:not(.brief),body>details,header,button,select{display:none!important}main{padding:0!important;width:100%!important}.brief{padding:0;margin:0;border:0;font:10.5pt/1.36 system-ui}.brief h1{font-size:21pt}.brief table{display:table;break-inside:avoid}.brief tbody{display:table-row-group}.brief tr,.brief tr:first-child{display:table-row}.brief td,.brief th{display:table-cell;font-size:9pt;padding:5px 3px}.brief td:before{display:none}.brief small{font-size:9pt}.finding{padding:8px 0 3px;margin-top:7px}}\n'
+
 def render_html(rep: dict) -> str:
     e = html.escape
-    has_sr = any(c["id"] == "sampling_rate" for c in rep["checks"])
-    rate = rep["dataset_sampling_rate"]
-    sr_part = (
-        (
-            f" &middot; dataset sampling rate: <b>{e(str(rate) + ' Hz') if rate else 'mixed or unavailable'}</b>"
-        )
-        if has_sr
-        else ""
-    )
     head = (
         f"<!doctype html><html lang='en'><head><meta charset='utf-8'>"
         f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
         f"<title>SpeechAudit report</title><style>{_CSS}</style></head><body>"
     )
-    sub = (
-        f"<p class='sub'>v{e(rep['version'])} &middot; {e(rep['created'])} &middot; overall "
-        f"<span class='badge {rep['overall']}'>{rep['overall']}</span>{sr_part}</p>"
-    )
     parts = [
-        head,
-        "<h1>SpeechAudit report</h1>",
-        sub,
+        head,brief(rep),"<details><summary>Full checks, sources and settings</summary>",
         "<div class='card'><h2>Splits</h2><div class='wrap'><table><tr><th>split</th><th>source</th>"
         "<th>type</th><th>files</th><th>analyzed</th></tr>",
     ]
@@ -155,7 +143,7 @@ def render_html(rep: dict) -> str:
     parts.append(
         "<div class=card><h2>Audit settings</h2>"
         + e(json.dumps(rep["options"], ensure_ascii=False))
-        + "</div></body></html>"
+        + "</div></details></body></html>"
     )
     import re
 

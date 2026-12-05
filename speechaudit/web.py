@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import HTMLResponse, FileResponse, Response
 from . import audit
-from .report import write_all
+from .report import write_all, brief
 
 PORT = int(os.getenv("SPEECHAUDIT_PORT", "8765"))
 BASE = f"http://127.0.0.1:{PORT}"
@@ -49,6 +49,7 @@ def worker(folder, payload):
         result["synthetic"] = bool(payload.get("demo"))
         result["options"]["synthetic_demo"] = result["synthetic"]
         write_all(result, root)
+        result["brief"] = brief(result)
         rows = result.pop("files")
         (root / "summary.json").write_text(json.dumps(result, default=str))
         import sqlite3

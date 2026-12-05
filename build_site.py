@@ -3,6 +3,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
+from speechaudit.brief import brief
 from speechaudit.demo import build_asvspoof_like
 from speechaudit.audit import Options, run_audit
 
@@ -19,6 +20,7 @@ def build():
         )
         r["synthetic"] = True
         r["options"]["profile"] = "Synthetic example · full Python edition"
+        r["brief"] = brief(r)
         example = (
             json.dumps(r, default=str).replace(d, "example").replace("<", r"\u003c")
         )

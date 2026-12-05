@@ -148,6 +148,8 @@ Use --strict for exit code 1 on FAIL. ERROR produces code 2. --split name=path a
 
 ## What the reports contain
 
+The results screen starts with the checks that need attention, split totals and skipped checks. Use **Print / Save summary PDF** for a short report without individual paths or charts. Expand **Charts and full check results** for the underlying evidence. CSV and JSON retain the detailed data.
+
 | Output | What to use it for |
 | --- | --- |
 | `report.html` | Read the overall verdict, split summaries, check results and recommendations offline. |
@@ -155,7 +157,7 @@ Use --strict for exit code 1 on FAIL. ERROR produces code 2. --split name=path a
 | `report.json` | Preserve settings and machine-readable results for comparisons across runs. |
 | `report.txt` | Save a readable summary alongside experiment logs. |
 
-The local web app provides the same export formats and a **Print / Save PDF** option. The filenames above are the CLI outputs.
+The local web app provides the same export formats and a **Print / Save summary PDF** option. The filenames above are the CLI outputs.
 
 ## How to interpret findings
 

@@ -81,7 +81,7 @@ function bindDownloads(r){
  let quote=x=>{let s=String(x??'');if(typeof x==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
  let csv=[keys.join(','),...clean.map(f=>keys.map(k=>quote(f[k])).join(','))].join('\r\n');
  let txt=r.options.profile+' · '+r.overall+'\n'+r.checks.map(c=>c.status+' · '+c.title+'\n'+c.summary).join('\n\n');
- let html='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SpeechAudit</title><style>'+document.querySelector('style').textContent+'button,select{display:none}</style><main><h1>SpeechAudit</h1><p>'+esc(r.created)+'</p>'+$('results').innerHTML.split('<section class="card" id="files">')[0].replaceAll('<details ','<details open ').replaceAll(' hidden=""','')+'</main>';
+ let html='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SpeechAudit</title><style>'+document.querySelector('style').textContent+'button,select{display:none}</style><main>'+$('results').querySelector('.brief').outerHTML+'</main>';
  for(let [ext,content] of Object.entries({json:JSON.stringify({...r,files:clean},null,2),csv,txt,html})){let a=document.querySelector('a[href="/download/'+ext+'"]'),url=URL.createObjectURL(new Blob([content],{type:'application/octet-stream'}));links.push(url);a.href=url;a.download='SpeechAudit.'+ext}
 }
 $('form').onsubmit=async e=>{
